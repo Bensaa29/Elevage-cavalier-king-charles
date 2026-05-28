@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Élevage du Kreisker — Cavalier King Charles · Saint-Thégonnec</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f8f3ec;
+      --warm-white: #fdfaf6;
+      --brown: #6b3f2a;
+      --caramel: #c27d45;
+      --deep: #2c1a0f;
+      --soft: #e8ddd0;
+      --muted: #9a7b65;
+      --accent: #a04e1e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--warm-white);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(253, 250, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--soft);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-logo span { color: var(--caramel); font-style: italic; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--brown); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 4rem 5rem;
+      background: var(--warm-white);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--deep);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.5s;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--brown);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 3rem;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.7s;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.9s;
+    }
+
+    .btn-primary {
+      background: var(--brown);
+      color: var(--cream);
+      border: none;
+      padding: 0.9rem 2.2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--brown);
+      border: 1.5px solid var(--soft);
+      padding: 0.9rem 2.2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--brown); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      background: var(--soft);
+    }
+
+    .hero-illustration {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* SVG dog illustration placeholder */
+    .dog-scene {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #e8ddd0 0%, #d4c4b0 50%, #c9b49a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dog-scene::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, #b8955a22, transparent);
+    }
+
+    /* Floating paw prints */
+    .paw {
+      position: absolute;
+      opacity: 0.12;
+      font-size: 2rem;
+      color: var(--brown);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-10deg); }
+      50% { transform: translateY(-15px) rotate(10deg); }
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      left: -1rem;
+      background: var(--brown);
+      color: var(--cream);
+      padding: 1.5rem 2rem;
+      font-family: 'Cormorant Garamond', serif;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1.1s;
+    }
+
+    .hero-badge .num {
+      font-size: 2.5rem;
+      font-weight: 600;
+      display: block;
+      line-height: 1;
+    }
+
+    .hero-badge .label {
+      font-size: 0.75rem;
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── SECTION COMMUNE ─── */
+    section { padding: 6rem 5rem; }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--deep);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em { font-style: italic; color: var(--brown); }
+
+    /* ─── À PROPOS ─── */
+    .about {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      line-height: 1.95;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-card {
+      background: var(--warm-white);
+      border: 1px solid var(--soft);
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: -8px; left: -8px;
+      right: 8px; bottom: 8px;
+      border: 1px solid var(--caramel);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .value-item {
+      padding: 1.2rem;
+      border-left: 2px solid var(--caramel);
+    }
+
+    .value-item .v-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .value-item .v-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─── RACE ─── */
+    .breed {
+      background: var(--warm-white);
+    }
+
+    .breed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .breed-card {
+      background: var(--cream);
+      border: 1px solid var(--soft);
+      padding: 2rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .breed-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(107, 63, 42, 0.1);
+    }
+
+    .breed-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .breed-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 0.8rem;
+    }
+
+    .breed-card p {
+      font-size: 0.87rem;
+      line-height: 1.8;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ─── CHIOTS ─── */
+    .puppies {
+      background: var(--deep);
+      color: var(--cream);
+      padding: 6rem 5rem;
+    }
+
+    .puppies .section-title {
+      color: var(--cream);
+    }
+
+    .puppies .section-tag {
+      color: var(--caramel);
+    }
+
+    .puppies-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .puppies-header p {
+      font-size: 0.9rem;
+      color: #c8a98a;
+      line-height: 1.8;
+      max-width: 400px;
+      font-weight: 300;
+    }
+
+    .litter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .litter-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .litter-card:hover {
+      background: rgba(194, 125, 69, 0.1);
+      border-color: rgba(194, 125, 69, 0.4);
+    }
+
+    .litter-status {
+      display: inline-block;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+
+    .status-dispo { background: rgba(144, 185, 130, 0.2); color: #90b982; border: 1px solid #90b982; }
+    .status-reserve { background: rgba(194, 125, 69, 0.2); color: var(--caramel); border: 1px solid var(--caramel); }
+    .status-attente { background: rgba(200,200,200,0.1); color: #aaa; border: 1px solid #555; }
+
+    .litter-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .litter-card .litter-info {
+      font-size: 0.82rem;
+      color: #9a7b65;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .litter-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--caramel);
+      font-weight: 300;
+    }
+
+    .litter-price span {
+      font-size: 0.8rem;
+      color: #9a7b65;
+      font-family: 'Jost', sans-serif;
+    }
+
+    /* ─── GALERIE ─── */
+    .gallery {
+      background: var(--cream);
+      padding: 6rem 5rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      background: var(--soft);
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--muted);
+      transition: transform 0.5s ease;
+      background: linear-gradient(135deg, var(--soft) 0%, #d4c4b0 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gallery-item:hover .gallery-item-inner {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(44, 26, 15, 0);
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: rgba(44, 26, 15, 0.3);
+    }
+
+    .gallery-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: white;
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-style: italic;
+    }
+
+    .gallery-item:hover .gallery-label { opacity: 1; }
+
+    /* Dog SVG illustrations */
+    .dog-svg {
+      width: 60%;
+      max-width: 180px;
+      opacity: 0.35;
+    }
+
+    /* ─── TÉMOIGNAGES ─── */
+    .testimonials {
+      background: var(--warm-white);
+      padding: 6rem 5rem;
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .testi-card {
+      padding: 2.5rem;
+      border: 1px solid var(--soft);
+      position: relative;
+    }
+
+    .testi-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: var(--soft);
+      position: absolute;
+      top: 0.5rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    .testi-text {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testi-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown);
+    }
+
+    .testi-loc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+    }
+
+    .stars { color: var(--caramel); font-size: 0.8rem; margin-bottom: 1rem; }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      padding: 6rem 5rem;
+    }
+
+    .contact-info .info-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--brown);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .info-text .i-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-text .i-val {
+      font-size: 0.92rem;
+      color: var(--deep);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .contact-form .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-form label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: var(--warm-white);
+      border: 1px solid var(--soft);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: var(--deep);
+      outline: none;
+      transition: border-color 0.3s;
+      appearance: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      border-color: var(--caramel);
+    }
+
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--deep);
+      color: var(--cream);
+      padding: 3rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--caramel);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.78rem;
+      color: #9a7b65;
+      text-decoration: none;
+      transition: color 0.3s;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-links a:hover { color: var(--cream); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: #5a4030;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── DECORATIVE SEPARATOR ─── */
+    .separator {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .sep-line { flex: 1; height: 1px; background: var(--soft); }
+    .sep-icon { color: var(--caramel); font-size: 1rem; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 300px; }
+      .hero-left { padding: 6rem 2rem 2rem; }
+      .about, .contact { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 2rem; }
+      .breed-grid, .litter-grid, .testi-grid { grid-template-columns: 1fr; }
+      section, .puppies, .gallery, .testimonials { padding: 3rem 2rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: span 1; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Élevage du <span>Kreisker</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">L'élevage</a></li>
+      <li><a href="#breed">La race</a></li>
+      <li><a href="#puppies">Chiots</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-primary" style="font-size:0.75rem; padding: 0.6rem 1.4rem;">Nous contacter</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home" style="padding:0;">
+    <div class="hero-left">
+      <p class="hero-tag">🐾 Élevage familial · Saint-Thégonnec · Finistère</p>
+      <h1 class="hero-title">
+        Des <em>Cavaliers<br>King Charles</em><br>élevés avec amour
+      </h1>
+      <p class="hero-desc">
+        Nichés au cœur du Finistère, nous élevons des Cavaliers King Charles avec passion et dévouement depuis plusieurs années. Chaque chiot grandit dans un environnement familial chaleureux, entouré d'affection.
+      </p>
+      <div class="hero-btns">
+        <a href="#puppies" class="btn-primary">Voir les chiots disponibles</a>
+        <a href="#about" class="btn-outline">Découvrir l'élevage</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="dog-scene">
+        <!-- Paw prints décoratifs -->
+        <span class="paw" style="top:15%; left:10%; animation-delay:0s;">🐾</span>
+        <span class="paw" style="top:60%; right:15%; animation-delay:2s;">🐾</span>
+        <span class="paw" style="bottom:20%; left:30%; animation-delay:4s;">🐾</span>
+
+        <!-- Illustration SVG du cavalier -->
+        <svg viewBox="0 0 300 340" class="dog-svg" xmlns="http://www.w3.org/2000/svg">
+          <!-- Corps -->
+          <ellipse cx="150" cy="230" rx="80" ry="60" fill="#8B5E3C" opacity="0.8"/>
+          <!-- Tête -->
+          <ellipse cx="150" cy="130" rx="55" ry="50" fill="#8B5E3C" opacity="0.9"/>
+          <!-- Museau -->
+          <ellipse cx="150" cy="155" rx="28" ry="22" fill="#C4945A"/>
+          <!-- Nez -->
+          <ellipse cx="150" cy="145" rx="10" ry="7" fill="#3D1F0E"/>
+          <!-- Yeux -->
+          <circle cx="132" cy="125" r="9" fill="#3D1F0E"/>
+          <circle cx="168" cy="125" r="9" fill="#3D1F0E"/>
+          <circle cx="135" cy="122" r="3" fill="white"/>
+          <circle cx="171" cy="122" r="3" fill="white"/>
+          <!-- Oreilles longues -->
+          <ellipse cx="100" cy="140" rx="25" ry="48" fill="#6B3A1F" opacity="0.9" transform="rotate(-15 100 140)"/>
+          <ellipse cx="200" cy="140" rx="25" ry="48" fill="#6B3A1F" opacity="0.9" transform="rotate(15 200 140)"/>
+          <!-- Pattes avant -->
+          <rect x="110" y="270" width="25" height="55" rx="12" fill="#8B5E3C"/>
+          <rect x="165" y="270" width="25" height="55" rx="12" fill="#8B5E3C"/>
+          <!-- Queue -->
+          <path d="M230 230 Q260 200 250 170 Q240 150 255 140" stroke="#8B5E3C" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <!-- Poitrine blanche -->
+          <ellipse cx="150" cy="240" rx="35" ry="40" fill="#f0e8da" opacity="0.5"/>
+          <!-- Tache blanche museau -->
+          <ellipse cx="150" cy="158" rx="16" ry="12" fill="#f0e8da" opacity="0.6"/>
+          <!-- Nœud papillon décoratif -->
+          <path d="M135 195 L150 205 L165 195 L150 185 Z" fill="#C4945A" opacity="0.7"/>
+        </svg>
+
+        <div class="hero-badge">
+          <span class="num">LOF</span>
+          <span class="label">Chiots inscrits au Livre des Origines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="about" id="about">
+    <div class="about-text reveal">
+      <p class="section-tag">Notre histoire</p>
+      <h2 class="section-title">Un élevage <em>passionné</em><br>en Bretagne</h2>
+      <div class="separator"><div class="sep-line"></div><span class="sep-icon">🐾</span><div class="sep-line"></div></div>
+      <p>Situés à Saint-Thégonnec, au cœur du Finistère breton, nous sommes un élevage familial entièrement dédié au Cavalier King Charles. Notre passion pour cette race nous anime depuis de nombreuses années.</p>
+      <p>Tous nos chiens vivent à la maison, comme de vrais membres de la famille. Ils sont sociabilisés dès leur plus jeune âge au contact des enfants, d'autres animaux, et des bruits du quotidien.</p>
+      <p>Nos reproducteurs sont sélectionnés avec le plus grand soin pour leur caractère, leur santé, et leur conformité au standard de la race. Tous nos chiots partent avec leur carnet de santé complet et sont inscrits au LOF.</p>
+    </div>
+    <div class="about-visual reveal" style="transition-delay: 0.2s">
+      <div class="about-card">
+        <p class="section-tag" style="margin-bottom:1.5rem;">Nos engagements</p>
+        <div class="values-grid">
+          <div class="value-item">
+            <div class="v-title">Santé</div>
+            <div class="v-desc">Tests génétiques & examens cardiaques réalisés sur tous les reproducteurs</div>
+          </div>
+          <div class="value-item">
+            <div class="v-title">Famille</div>
+            <div class="v-desc">Chiots élevés en maison, socialisés dès la naissance</div>
+          </div>
+          <div class="value-item">
+            <div class="v-title">LOF</div>
+            <div class="v-desc">Chiots inscrits au Livre des Origines Français, pedigree inclus</div>
+          </div>
+          <div class="value-item">
+            <div class="v-title">Suivi</div>
+            <div class="v-desc">Accompagnement des familles avant et après l'adoption</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LA RACE -->
+  <section class="breed" id="breed">
+    <div class="reveal">
+      <p class="section-tag">La race</p>
+      <h2 class="section-title">Le <em>Cavalier King Charles</em>,<br>un compagnon d'exception</h2>
+    </div>
+    <div class="breed-grid">
+      <div class="breed-card reveal">
+        <span class="breed-icon">💛</span>
+        <h3>Caractère doux</h3>
+        <p>Affectueux, joueur et équilibré, le Cavalier est un chien de compagnie idéal. Il s'adapte aussi bien aux familles avec enfants qu'aux personnes âgées.</p>
+      </div>
+      <div class="breed-card reveal" style="transition-delay:0.15s">
+        <span class="breed-icon">🏡</span>
+        <h3>Vie en appartement</h3>
+        <p>Malgré son énergie, le Cavalier s'adapte très bien à la vie en appartement. Il a besoin de promenades régulières mais n'est pas un chien exigeant en espace.</p>
+      </div>
+      <div class="breed-card reveal" style="transition-delay:0.3s">
+        <span class="breed-icon">🎨</span>
+        <h3>Quatre robes</h3>
+        <p>Blenheim (roux et blanc), tricolore, noir et feu, rubis… Chaque Cavalier possède une robe unique et remarquable qui fait son charme et son élégance naturelle.</p>
+      </div>
+      <div class="breed-card reveal" style="transition-delay:0.45s">
+        <span class="breed-icon">🏅</span>
+        <h3>Race royale</h3>
+        <p>Chien de salon favori de la famille royale britannique depuis le XVIIᵉ siècle, le Cavalier King Charles est l'une des races les plus appréciées au monde.</p>
+      </div>
+      <div class="breed-card reveal" style="transition-delay:0.6s">
+        <span class="breed-icon">🤝</span>
+        <h3>Sociable & câlin</h3>
+        <p>Excellent avec les enfants et les autres animaux, le Cavalier adore le contact humain et déteste la solitude. Il a besoin de présence et d'affection.</p>
+      </div>
+      <div class="breed-card reveal" style="transition-delay:0.75s">
+        <span class="breed-icon">✂️</span>
+        <h3>Entretien régulier</h3>
+        <p>Son pelage soyeux et ses longues oreilles nécessitent un brossage plusieurs fois par semaine et une visite chez le toiletteur environ tous les deux mois.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHIOTS DISPONIBLES -->
+  <section class="puppies" id="puppies">
+    <div class="puppies-header">
+      <div class="reveal">
+        <p class="section-tag">Portées</p>
+        <h2 class="section-title">Chiots <em>disponibles</em></h2>
+      </div>
+      <p class="reveal" style="transition-delay:0.2s">Nos chiots partent avec leur carnet de santé, primo-vaccination, identification, vermifugation, et un trousseau de départ.</p>
+    </div>
+
+    <div class="litter-grid">
+      <div class="litter-card reveal">
+        <span class="litter-status status-dispo">Disponible</span>
+        <h3>Portée Printemps 2025</h3>
+        <p class="litter-info">
+          Robe : Blenheim (roux & blanc)<br>
+          Naissance : Mars 2025<br>
+          Départ possible : Mai 2025<br>
+          2 mâles · 1 femelle
+        </p>
+        <div class="litter-price">1 600 € <span>/ chiot LOF</span></div>
+      </div>
+      <div class="litter-card reveal" style="transition-delay:0.15s">
+        <span class="litter-status status-reserve">Réservé</span>
+        <h3>Portée Hiver 2024</h3>
+        <p class="litter-info">
+          Robe : Tricolore & Rubis<br>
+          Naissance : Décembre 2024<br>
+          Tous réservés<br>
+          3 chiots
+        </p>
+        <div class="litter-price">1 600 € <span>/ chiot LOF</span></div>
+      </div>
+      <div class="litter-card reveal" style="transition-delay:0.3s">
+        <span class="litter-status status-attente">Liste d'attente</span>
+        <h3>Portée Été 2025</h3>
+        <p class="litter-info">
+          Naissance prévue : Été 2025<br>
+          Robe : à confirmer<br>
+          Inscrivez-vous sur la liste<br>
+          Places limitées
+        </p>
+        <div class="litter-price">Sur liste <span>/ contactez-nous</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem; padding: 2rem; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);" class="reveal">
+      <p style="font-size:0.85rem; color:#c8a98a; line-height:1.9;">
+        📋 <strong style="color:var(--caramel);">Conditions d'adoption</strong> — Nous accordons la plus grande importance au bien-être de nos chiots. Chaque famille adoptante est reçue à l'élevage pour une visite. Un acompte de 300 € confirme la réservation. Nous restons disponibles après l'adoption pour tout conseil.
+      </p>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section class="gallery" id="gallery">
+    <div class="reveal">
+      <p class="section-tag">Galerie</p>
+      <h2 class="section-title">La vie à <em>l'élevage</em></h2>
+    </div>
+
+    <div class="gallery-grid reveal" style="transition-delay:0.2s">
+      <div class="gallery-item">
+        <div class="gallery-item-inner" style="background: linear-gradient(135deg, #d4c4b0, #c9a87a);">
+          <svg viewBox="0 0 200 200" width="120" opacity="0.3" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="130" rx="55" ry="45" fill="#6B3A1F"/>
+            <ellipse cx="100" cy="80" rx="40" ry="38" fill="#8B5E3C"/>
+            <ellipse cx="100" cy="98" rx="20" ry="16" fill="#C4945A"/>
+            <ellipse cx="100" cy="92" rx="7" ry="5" fill="#3D1F0E"/>
+            <circle cx="86" cy="74" r="7" fill="#3D1F0E"/><circle cx="114" cy="74" r="7" fill="#3D1F0E"/>
+            <circle cx="88" cy="72" r="2.5" fill="white"/><circle cx="116" cy="72" r="2.5" fill="white"/>
+            <ellipse cx="62" cy="88" rx="18" ry="36" fill="#6B3A1F" transform="rotate(-12 62 88)"/>
+            <ellipse cx="138" cy="88" rx="18" ry="36" fill="#6B3A1F" transform="rotate(12 138 88)"/>
+          </svg>
+          <div class="gallery-overlay"><span class="gallery-label">Nos reproducteurs</span></div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner" style="background: linear-gradient(135deg, #c9b49a, #b8955a55);">
+          <span style="font-size:3.5rem; opacity:0.4">🐶</span>
+          <div class="gallery-overlay"><span class="gallery-label">Les chiots</span></div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner" style="background: linear-gradient(135deg, #e0d5c5, #c9a87a55);">
+          <span style="font-size:3.5rem; opacity:0.4">🌿</span>
+          <div class="gallery-overlay"><span class="gallery-label">Promenades</span></div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner" style="background: linear-gradient(135deg, #d4c4b0, #c9b49a);">
+          <span style="font-size:3.5rem; opacity:0.4">❤️</span>
+          <div class="gallery-overlay"><span class="gallery-label">Moments câlins</span></div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner" style="background: linear-gradient(135deg, #c9a87a55, #e8ddd0);">
+          <span style="font-size:3.5rem; opacity:0.4">🏡</span>
+          <div class="gallery-overlay"><span class="gallery-label">L'élevage</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:0.8rem; color:var(--muted); margin-top:1rem; font-style:italic;">→ Remplacer les cases par vos propres photos</p>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="testimonials" id="temoignages">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-tag">Témoignages</p>
+      <h2 class="section-title">Ce que disent <em>nos familles</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Nous avons adopté notre Cavalier il y a 6 mois et c'est un vrai bonheur. L'éleveuse a été disponible du début à la fin, très professionnelle et passionnée. Notre chiot était parfaitement socialisé dès son arrivée.</p>
+        <div class="testi-author">Marie & Thomas</div>
+        <div class="testi-loc">Brest, Finistère</div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.15s">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Un élevage sérieux et humain, les chiens vivent vraiment en famille. Notre petite Noisette est en pleine santé, équilibrée et adorable. Je recommande sans hésiter à tous les amoureux de la race.</p>
+        <div class="testi-author">Nathalie</div>
+        <div class="testi-loc">Quimper, Finistère</div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.3s">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">Accueil chaleureux à Saint-Thégonnec, visites libres avant l'adoption. L'éleveuse connaît parfaitement sa race et répond à toutes nos questions même des mois après. Un suivi exceptionnel !</p>
+        <div class="testi-author">Jean-Luc & Martine</div>
+        <div class="testi-loc">Rennes, Ille-et-Vilaine</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-info reveal">
+      <p class="section-tag">Nous écrire</p>
+      <h2 class="section-title">Venez nous <em>rencontrer</em></h2>
+      <div class="separator"><div class="sep-line"></div><span class="sep-icon">🐾</span><div class="sep-line"></div></div>
+
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <div class="i-label">Adresse</div>
+          <div class="i-val">Saint-Thégonnec Loc-Eguiner<br>29410 — Finistère, Bretagne</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <div class="i-label">Téléphone</div>
+          <div class="i-val">06 XX XX XX XX</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div class="info-text">
+          <div class="i-label">Email</div>
+          <div class="i-val">contact@elevage-kreisker.fr</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text">
+          <div class="i-label">Visites</div>
+          <div class="i-val">Sur rendez-vous uniquement<br>7j/7 selon disponibilités</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal" style="transition-delay:0.2s">
+      <p class="section-tag">Formulaire de contact</p>
+      <div class="form-group">
+        <label>Votre nom complet</label>
+        <input type="text" placeholder="Jean Dupont" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jean@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" placeholder="06 XX XX XX XX" />
+      </div>
+      <div class="form-group">
+        <label>Objet de votre demande</label>
+        <select>
+          <option value="">Choisir...</option>
+          <option>Renseignement sur les chiots disponibles</option>
+          <option>Inscription liste d'attente</option>
+          <option>Visite de l'élevage</option>
+          <option>Autre question</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Votre message</label>
+        <textarea placeholder="Dites-nous en plus sur votre projet et votre famille..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; font-size:0.82rem;">Envoyer ma demande 🐾</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Élevage du Kreisker</div>
+    <ul class="footer-links">
+      <li><a href="#about">L'élevage</a></li>
+      <li><a href="#puppies">Chiots</a></li>
+      <li><a href="#gallery">Galerie</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 · Saint-Thégonnec, Finistère · Tous droits réservés</div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // Smooth active nav
+    const sections = document.querySelectorAll('section[id], .puppies[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+      });
+      links.forEach(l => {
+        l.style.color = l.getAttribute('href') === '#' + current ? 'var(--brown)' : '';
+      });
+    });
+  </script>
+
+</body>
+</html>
